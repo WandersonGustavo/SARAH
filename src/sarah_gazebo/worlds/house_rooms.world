@@ -1,0 +1,108 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="sarah_house_world">
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- Parede externa norte (x = 3.0) -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>3.0 0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.15 6.0 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 6.0 1.2</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Parede externa sul (x = -3.0) -->
+    <model name="wall_south">
+      <static>true</static>
+      <pose>-3.0 0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.15 6.0 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 6.0 1.2</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Parede externa leste (y = 3.0) -->
+    <model name="wall_east">
+      <static>true</static>
+      <pose>0 3.0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>6.0 0.15 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>6.0 0.15 1.2</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Parede externa oeste (y = -3.0) -->
+    <model name="wall_west">
+      <static>true</static>
+      <pose>0 -3.0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>6.0 0.15 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>6.0 0.15 1.2</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Divisoria interna com abertura de porta (y = 0) -->
+    <model name="divider_left">
+      <static>true</static>
+      <pose>0.5 1.95 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.15 2.1 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 2.1 1.2</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="divider_right">
+      <static>true</static>
+      <pose>0.5 -2.0 0.6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.15 2.0 1.2</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.15 2.0 1.2</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Obstaculo tipo movel/mesa na sala -->
+    <model name="table_obstacle">
+      <static>true</static>
+      <pose>-1.0 1.0 0.35 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>0.8 1.2 0.7</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>0.8 1.2 0.7</size></box></geometry>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

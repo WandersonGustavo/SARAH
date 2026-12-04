@@ -8,8 +8,11 @@ import xacro
 
 def generate_launch_description():
     pkg_description = get_package_share_directory("sarah_description")
-    xacro_file = os.path.join(pkg_description, "urdf", "sarah.urdf.xacro")
+    pkg_gazebo = get_package_share_directory("sarah_gazebo")
 
+    xacro_file = os.path.join(pkg_description, "urdf", "sarah.urdf.xacro")
+    world_file = os.path.join(pkg_gazebo, "worlds", "house_rooms.world")
+    
     robot_description_config = xacro.process_file(xacro_file)
     robot_desc = robot_description_config.toxml()
 
@@ -28,6 +31,7 @@ def generate_launch_description():
         cmd=[
             "gazebo",
             "--verbose",
+	    world_file,
             "-s", "libgazebo_ros_init.so",
             "-s", "libgazebo_ros_factory.so",
         ],
